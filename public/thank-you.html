@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | PuppySpot</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <main class="container" style="padding:40px 24px;">
+    <div class="admin-panel" style="text-align:center; max-width:640px; margin:0 auto;">
+      <div style="font-size:52px; margin-bottom:10px;">🐾</div>
+      <h1>Thank you!</h1>
+      <p class="muted" id="thanks-text">We received your request and will contact you soon.</p>
+      <div class="payment-actions">
+        <a class="primary-btn block" href="#" id="pay-now">Payment now</a>
+        <a class="secondary-btn block" href="#" id="pay-later">Payment later</a>
+      </div>
+      <a class="ghost-btn" href="/" style="margin-top:14px;">Back to puppies</a>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    const puppy = params.get('puppy');
+    const text = document.getElementById('thanks-text');
+    if (name || puppy) {
+      text.textContent = `${name ? name + ',' : ''} we received your request${puppy ? ' about ' + puppy : ''}. We’ll reach out shortly.`;
+    }
+    const payNow = document.getElementById('pay-now');
+    const payLater = document.getElementById('pay-later');
+    const target = params.get('next') || '/payment.html';
+    payNow.href = target;
+    payLater.href = target;
+  </script>
+</body>
+</html>

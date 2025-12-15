@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact submissions | Admin</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="/admin.html" class="logo" aria-label="Admin home">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48" role="presentation" focusable="false">
+              <path d="M26.4 4.6C19.3.9 10.6 3.4 7 10.6c-2.2 4.4-2.2 9.9 2.7 16.5 4 5.3 13.4 12.8 20.3 19 2.8 2.5 7 2.5 9.8 0 6.9-6.2 16.3-13.8 20.3-19 4.9-6.6 4.9-12.1 2.7-16.5C59.2 3.4 50.5.9 43.4 4.6a12.1 12.1 0 0 0-5.7 7.5 12.1 12.1 0 0 0-11.3-7.5z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo-text">PuppySpot Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main container">
+    <div class="admin-panel wide">
+      <div class="list-head">
+        <div>
+          <h2>Contact submissions</h2>
+          <p class="muted">Recent inquiries from the detail page.</p>
+        </div>
+      </div>
+      <div id="submission-list" class="puppy-list" style="margin-top:10px;"></div>
+    </div>
+  </main>
+
+  <div class="modal" id="submission-modal" aria-hidden="true" role="dialog" aria-labelledby="submission-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h3 id="submission-title">Submission details</h3>
+      <div id="submission-fields" class="detail-grid"></div>
+      <div class="status-text" id="submission-status"></div>
+    </div>
+  </div>
+
+  <script>
+    const submissionList = document.getElementById('submission-list');
+    const submissionModal = document.getElementById('submission-modal');
+    const submissionFields = document.getElementById('submission-fields');
+    const submissionClose = submissionModal.querySelector('.modal-close');
+    const submissionBackdrop = submissionModal.querySelector('.modal-backdrop');
+    const submissionStatus = document.getElementById('submission-status');
+
+    function closeSubmissionModal() {
+      submissionModal.classList.remove('open');
+      submissionModal.setAttribute('aria-hidden', 'true');
+      submissionFields.innerHTML = '';
+      submissionStatus.textContent = '';
+    }
+
+    submissionClose.addEventListener('click', closeSubmissionModal);
+    submissionBackdrop.addEventListener('click', closeSubmissionModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && submissionModal.classList.contains('open')) closeSubmissionModal();
+    });
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        submissionStatus.textContent = 'Copied!';
+        setTimeout(() => (submissionStatus.textContent = ''), 1200);
+      } catch {
+        submissionStatus.textContent = 'Copy not supported';
+        setTimeout(() => (submissionStatus.textContent = ''), 1500);
+      }
+    }
+
+    function openSubmissionModal(sub) {
+      submissionFields.innerHTML = '';
+      const rows = [
+        ['Name', sub.name],
+        ['Email', sub.email],
+        ['Phone', sub.phone],
+        ['Address', `${sub.address} ${sub.apt || ''}`.trim()],
+        ['ZIP', sub.zip],
+        ['State', sub.state],
+        ['Puppy', sub.puppyName || 'N/A'],
+        ['Submitted', new Date(sub.createdAt || Date.now()).toLocaleString()]
+      ];
+      rows.forEach(([label, value]) => {
+        const row = document.createElement('div');
+        row.className = 'detail-row';
+        row.innerHTML = `
+          <div>
+            <div class="detail-label">${label}</div>
+            <div class="detail-value">${value}</div>
+          </div>
+          <button class="ghost-btn sm" type="button">Copy</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => copyText(value));
+        submissionFields.appendChild(row);
+      });
+      submissionModal.classList.add('open');
+      submissionModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function renderSubmissions(list) {
+      submissionList.innerHTML = '';
+      if (!list.length) {
+        submissionList.innerHTML = '<p class="muted">No submissions yet.</p>';
+        return;
+      }
+      list.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'puppy-row';
+        const date = new Date(s.createdAt || Date.now()).toLocaleString();
+        card.innerHTML = `
+          <div class="row-main">
+            <div>
+              <strong>${s.name}</strong> <span class="muted">(${s.state})</span>
+              <div class="muted">${s.email} • ${s.phone}</div>
+              <div class="muted">${s.address} ${s.apt ? s.apt : ''}</div>
+              <div class="muted">${s.zip} ${s.puppyName ? ' • ' + s.puppyName : ''}</div>
+            </div>
+          </div>
+          <div class="muted" style="font-size:12px;">${date}</div>
+        `;
+        card.addEventListener('click', () => openSubmissionModal(s));
+        submissionList.appendChild(card);
+      });
+    }
+
+    async function loadSubmissions() {
+      const res = await fetch('/api/contact-submissions');
+      if (!res.ok) throw new Error('Failed to load submissions');
+      const data = await res.json();
+      renderSubmissions(data);
+    }
+
+    loadSubmissions().catch(err => {
+      submissionList.innerHTML = '<p class="muted">Failed to load submissions.</p>';
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

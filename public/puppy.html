@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puppy Details | PuppySpot</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-strip" role="banner">
+    <div class="container">
+      Call Our Puppy Concierges: 8AM-Midnight EST
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="/" class="logo" aria-label="PuppySpot home">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48" role="presentation" focusable="false">
+              <path d="M26.4 4.6C19.3.9 10.6 3.4 7 10.6c-2.2 4.4-2.2 9.9 2.7 16.5 4 5.3 13.4 12.8 20.3 19 2.8 2.5 7 2.5 9.8 0 6.9-6.2 16.3-13.8 20.3-19 4.9-6.6 4.9-12.1 2.7-16.5C59.2 3.4 50.5.9 43.4 4.6a12.1 12.1 0 0 0-5.7 7.5 12.1 12.1 0 0 0-11.3-7.5z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo-text">PuppySpot</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/" class="active">Available puppies</a>
+          <a href="#">Our promise</a>
+          <a href="#">About us</a>
+          <a href="#">How it works</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <form class="search-bar" role="search" aria-label="Search for breeds">
+          <label class="sr-only" for="search-input">Search for Breeds</label>
+          <input id="search-input" type="search" name="q" placeholder="Search for Breeds" />
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M8.5 2a6.5 6.5 0 0 1 5.182 10.34l4.489 4.489-1.414 1.414-4.489-4.489A6.5 6.5 0 1 1 8.5 2zm0 2A4.5 4.5 0 1 0 8.5 13 4.5 4.5 0 0 0 8.5 4z" fill="currentColor"/>
+            </svg>
+          </button>
+        </form>
+        <div class="header-buttons">
+          <a class="contact-link" href="tel:18686710518">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M17.707 13.293 14.5 10.086a1 1 0 0 0-1.414 0l-1.586 1.586a11.04 11.04 0 0 1-3.172-3.172l1.586-1.586a1 1 0 0 0 0-1.414L6.707 2.293a1 1 0 0 0-1.414 0L3.379 4.207c-.61.61-.828 1.5-.55 2.295a16.019 16.019 0 0 0 10.669 10.669c.796.278 1.685.06 2.295-.55l1.914-1.914a1 1 0 0 0 0-1.414z" fill="currentColor"/>
+            </svg>
+            <span>Call (888) 671-0518</span>
+          </a>
+          <a class="login-link" href="#">Log in</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="details-main container">
+    <div class="details-header">
+      <div class="breadcrumbs">
+        <a href="/">Available puppies</a>
+        <span aria-hidden="true">/</span>
+        <span id="crumb-breed"></span>
+        <span aria-hidden="true">/</span>
+        <span id="crumb-name"></span>
+      </div>
+      <div class="details-actions">
+        <button class="icon-pill">Share</button>
+        <button class="icon-pill">Save</button>
+      </div>
+    </div>
+
+    <div class="details-grid">
+      <section class="media-panel">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="hero-media">
+          <img id="hero-image" src="" alt="Puppy" />
+          <div class="hero-count" id="hero-count"></div>
+          <button class="media-nav prev" aria-label="Previous photo">‹</button>
+          <button class="media-nav next" aria-label="Next photo">›</button>
+        </div>
+      </section>
+
+      <aside class="summary-panel">
+        <div class="summary-header">
+          <div>
+            <h1 id="puppy-name">Puppy</h1>
+            <div class="available-line">
+              <span class="dot online"></span>
+              <span>Available: <strong>Families are interested</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="price-line">
+          <div class="price" id="puppy-price"></div>
+          <a class="muted small-link" href="#">financing options</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Birthday</dt><dd id="fact-birthday"></dd></div>
+          <div><dt>Mom's weight</dt><dd id="fact-mom"></dd></div>
+          <div><dt>Dad's weight</dt><dd id="fact-dad"></dd></div>
+          <div><dt>Color</dt><dd id="fact-color"></dd></div>
+          <div><dt>Variety</dt><dd id="fact-variety"></dd></div>
+          <div><dt>Registry</dt><dd id="fact-registry"></dd></div>
+        </dl>
+        <div class="summary-actions">
+          <button class="secondary-btn block" id="ask-btn" type="button">Ask about me</button>
+          <button class="primary-btn block" id="contact-btn" type="button">Contact</button>
+        </div>
+        <div class="info-line">
+          <span class="dot online"></span>
+          <div>
+            <div class="muted">Ready for delivery or pick-up</div>
+            <strong id="puppy-meta"></strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="details-body">
+      <section class="about-card">
+        <h2 id="about-title">Learn about this puppy</h2>
+        <div class="sub-meta" id="about-meta"></div>
+
+        <div class="breeder-line">
+          <div class="avatar">B</div>
+          <div>
+            <strong id="breeder-name">Breeder</strong>
+            <div class="muted" id="breeder-since"></div>
+          </div>
+        </div>
+
+        <div class="about-text" id="about-text"></div>
+
+        <div class="highlight-grid" id="highlight-grid"></div>
+      </section>
+
+      <aside class="contact-stack">
+        <div class="contact-card">
+          <h3>Have specific questions about <span id="contact-name">this puppy</span>?</h3>
+          <p class="muted" id="contact-hours">Call us daily from 8 AM to Midnight</p>
+          <div class="contact-avatars">
+            <span class="avatar">A</span>
+            <span class="avatar">B</span>
+            <span class="avatar">C</span>
+          </div>
+          <a class="contact-link block center contact-phone" id="contact-phone" href="tel:18886710518">(888) 671-0518</a>
+          <a class="contact-link block center" id="contact-email" href="mailto:concierge@puppyspot.com">concierge@puppyspot.com</a>
+        </div>
+        <div class="promo-card">
+          <div class="promo-text">Last Chance for Holiday Delivery! When You Purchase by 12/11</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal" id="contact-modal" aria-hidden="true" role="dialog" aria-labelledby="contact-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h3 id="contact-title">Contact about this puppy</h3>
+      <p class="muted">Tell us where you’re located so we can coordinate next steps.</p>
+      <form id="contact-form" class="modal-form">
+        <label>
+          <span>Name</span>
+          <input required name="name" placeholder="Your name">
+        </label>
+        <label>
+          <span>Email</span>
+          <input required type="email" name="email" placeholder="you@example.com">
+        </label>
+        <label>
+          <span>Phone</span>
+          <input required type="tel" name="phone" placeholder="(555) 555-5555">
+        </label>
+        <label>
+          <span>Full address</span>
+          <input required name="address" placeholder="Street address">
+        </label>
+        <label>
+          <span>Apt / Suite</span>
+          <input name="apt" placeholder="Apt, suite, unit (optional)">
+        </label>
+        <div class="form-row">
+          <label>
+            <span>ZIP</span>
+            <input required name="zip" placeholder="12345" inputmode="numeric">
+          </label>
+          <label>
+            <span>State</span>
+            <select required name="state">
+              <option value="" disabled selected>Select state</option>
+              <option>AL</option>
+              <option>AK</option>
+              <option>AZ</option>
+              <option>AR</option>
+              <option>CA</option>
+              <option>CO</option>
+              <option>CT</option>
+              <option>DE</option>
+              <option>FL</option>
+              <option>GA</option>
+              <option>HI</option>
+              <option>ID</option>
+              <option>IL</option>
+              <option>IN</option>
+              <option>IA</option>
+              <option>KS</option>
+              <option>KY</option>
+              <option>LA</option>
+              <option>ME</option>
+              <option>MD</option>
+              <option>MA</option>
+              <option>MI</option>
+              <option>MN</option>
+              <option>MS</option>
+              <option>MO</option>
+              <option>MT</option>
+              <option>NE</option>
+              <option>NV</option>
+              <option>NH</option>
+              <option>NJ</option>
+              <option>NM</option>
+              <option>NY</option>
+              <option>NC</option>
+              <option>ND</option>
+              <option>OH</option>
+              <option>OK</option>
+              <option>OR</option>
+              <option>PA</option>
+              <option>RI</option>
+              <option>SC</option>
+              <option>SD</option>
+              <option>TN</option>
+              <option>TX</option>
+              <option>UT</option>
+              <option>VT</option>
+              <option>VA</option>
+              <option>WA</option>
+              <option>WV</option>
+              <option>WI</option>
+              <option>WY</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary-btn block" type="submit">Submit</button>
+        <div class="status-text" id="modal-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const puppyId = params.get('id');
+    const thumbsEl = document.getElementById('thumbs');
+    const heroImg = document.getElementById('hero-image');
+    const heroCount = document.getElementById('hero-count');
+    let gallery = [];
+    let currentIndex = 0;
+    let activePuppy = null;
+
+    function formatPrice(num) {
+      return num ? '$' + Number(num).toLocaleString() : 'Price on request';
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr);
+      return d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function setHero(index) {
+      if (!gallery.length) return;
+      currentIndex = (index + gallery.length) % gallery.length;
+      heroImg.src = gallery[currentIndex];
+      heroImg.alt = document.getElementById('puppy-name').textContent + ' photo';
+      heroCount.textContent = `${currentIndex + 1} / ${gallery.length}`;
+      [...thumbsEl.children].forEach((btn, i) => {
+        btn.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function renderThumbs(urls) {
+      thumbsEl.innerHTML = '';
+      urls.forEach((url, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'thumb';
+        btn.innerHTML = `<img src="${url}" alt="Thumbnail ${i + 1}">`;
+        btn.addEventListener('click', () => setHero(i));
+        thumbsEl.appendChild(btn);
+      });
+    }
+
+    function renderHighlights(items = []) {
+      const grid = document.getElementById('highlight-grid');
+      grid.innerHTML = '';
+      items.forEach(text => {
+        const row = document.createElement('div');
+        row.className = 'highlight-row';
+        row.innerHTML = `
+          <span class="icon-check">✔</span>
+          <span>${text}</span>
+        `;
+        grid.appendChild(row);
+      });
+    }
+
+    async function fetchById(id) {
+      const res = await fetch('/api/puppies/' + encodeURIComponent(id));
+      if (!res.ok) throw new Error('not-found');
+      return res.json();
+    }
+
+    async function fetchFromList(id) {
+      const res = await fetch('/api/puppies');
+      if (!res.ok) throw new Error('list-failed');
+      const list = await res.json();
+      return list.find(p => String(p.id).toLowerCase() === String(id).toLowerCase());
+    }
+
+    async function loadContact() {
+      try {
+        const res = await fetch('/api/contact');
+        if (!res.ok) throw new Error('contact-failed');
+        const data = await res.json();
+        document.getElementById('contact-phone').textContent = data.phone || '(888) 671-0518';
+        document.getElementById('contact-phone').href = data.phone ? `tel:${data.phone.replace(/[^\\d+]/g, '')}` : '#';
+        document.getElementById('contact-email').textContent = data.email || 'concierge@puppyspot.com';
+        document.getElementById('contact-email').href = data.email ? `mailto:${data.email}` : '#';
+        document.getElementById('contact-hours').textContent = data.hours || 'Daily from 8 AM to Midnight';
+      } catch (err) {
+        console.error('Contact load failed', err);
+      }
+    }
+
+    async function loadPuppy() {
+      if (!puppyId) {
+        document.body.innerHTML = '<div class="container"><p>Missing puppy id.</p></div>';
+        return;
+      }
+      try {
+        let data;
+        try {
+          data = await fetchById(puppyId);
+        } catch (err) {
+          data = await fetchFromList(puppyId);
+          if (!data) throw err;
+        }
+        gallery = data.gallery && data.gallery.length ? data.gallery : [data.image];
+        activePuppy = data;
+        document.title = data.name + ' | PuppySpot';
+        document.getElementById('puppy-name').textContent = data.name;
+        document.getElementById('crumb-name').textContent = data.name;
+        document.getElementById('crumb-breed').textContent = data.breed;
+        document.getElementById('puppy-price').textContent = formatPrice(data.price);
+        document.getElementById('fact-birthday').textContent = formatDate(data.birthday);
+        document.getElementById('fact-mom').textContent = data.momWeight || '—';
+        document.getElementById('fact-dad').textContent = data.dadWeight || '—';
+        document.getElementById('fact-color').textContent = data.color || '—';
+        document.getElementById('fact-variety').textContent = data.variety || '—';
+        document.getElementById('fact-registry').textContent = data.registry || '—';
+        document.getElementById('puppy-meta').textContent = `${data.ageWeeks} weeks old • Ready to go home`;
+        document.getElementById('about-title').textContent = `Learn about ${data.name}`;
+        document.getElementById('about-meta').textContent = `${data.breed} • ${data.gender} • ${data.ageWeeks} weeks old • Ready to go home`;
+        document.getElementById('breeder-name').textContent = `Raised by ${data.breederName || 'Our breeder'}`;
+        document.getElementById('breeder-since').textContent = data.breederSince || '';
+        document.getElementById('about-text').textContent = data.description || 'This puppy is eager to meet you and start a lifetime of memories.';
+        document.getElementById('contact-name').textContent = data.name;
+        renderHighlights(data.highlights || []);
+        renderThumbs(gallery);
+        setHero(0);
+      } catch (err) {
+        console.error('Failed to load puppy', err);
+        document.body.innerHTML = '<div class="container"><p>Puppy not found.</p></div>';
+      }
+    }
+
+    const navPrev = document.querySelector('.media-nav.prev');
+    const navNext = document.querySelector('.media-nav.next');
+    if (navPrev) navPrev.addEventListener('click', () => setHero(currentIndex - 1));
+    if (navNext) navNext.addEventListener('click', () => setHero(currentIndex + 1));
+
+    // Contact modal
+    const contactBtn = document.getElementById('contact-btn');
+    const askBtn = document.getElementById('ask-btn');
+    const modal = document.getElementById('contact-modal');
+    const modalClose = modal.querySelector('.modal-close');
+    const modalBackdrop = modal.querySelector('.modal-backdrop');
+    const contactForm = document.getElementById('contact-form');
+    const modalStatus = document.getElementById('modal-status');
+
+    function openModal() {
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.add('open');
+      contactForm.elements.name.focus();
+      if (activePuppy) {
+        document.getElementById('contact-title').textContent = `Contact about ${activePuppy.name}`;
+      }
+    }
+
+    function closeModal() {
+      modal.setAttribute('aria-hidden', 'true');
+      modal.classList.remove('open');
+      modalStatus.textContent = '';
+    }
+
+    if (contactBtn) contactBtn.addEventListener('click', openModal);
+    if (askBtn) askBtn.addEventListener('click', openModal);
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(contactForm);
+      const payload = Object.fromEntries(formData.entries());
+      payload.puppyName = activePuppy && activePuppy.name ? activePuppy.name : '';
+      modalStatus.textContent = 'Sending...';
+      async function submitTo(url) {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error || `Failed ${res.status}`);
+        }
+      }
+      try {
+        try {
+          await submitTo('/api/contact-submissions');
+        } catch {
+          await submitTo('/contact-submissions');
+        }
+        const next = encodeURIComponent('/payment.html');
+        window.location.href = `/thank-you.html?name=${encodeURIComponent(payload.name)}&puppy=${encodeURIComponent(payload.puppyName)}&next=${next}`;
+      } catch (err) {
+        modalStatus.textContent = 'Error: ' + err.message;
+      }
+    });
+
+    loadContact();
+    loadPuppy();
+  </script>
+</body>
+</html>

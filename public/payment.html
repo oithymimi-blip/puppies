@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | PuppySpot</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <main class="container" style="padding:40px 24px;">
+    <div class="pay-card">
+      <div class="pay-hero">
+        <div>
+          <p class="pay-kicker">Secure checkout</p>
+          <h2 class="pay-title">Complete your payment</h2>
+          <p class="muted">Choose a method and scan the QR to pay.</p>
+        </div>
+        <div class="pay-secure">
+          <span class="nav-icon" aria-hidden="true">🛡️</span>
+          Trusted • USA payments
+        </div>
+      </div>
+      <div id="payment-methods" class="payment-grid"></div>
+      <div class="status-text" id="payment-status"></div>
+      <div id="no-payments" class="muted" hidden>No payment methods available.</div>
+    </div>
+  </main>
+
+  <div class="modal" id="pay-modal" aria-hidden="true" role="dialog" aria-labelledby="pay-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content pay-modal-card">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <div id="pay-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const paymentList = document.getElementById('payment-methods');
+    const paymentStatus = document.getElementById('payment-status');
+    const noPayments = document.getElementById('no-payments');
+    const payModal = document.getElementById('pay-modal');
+    const payModalTitle = document.getElementById('pay-modal-title');
+    const payModalBody = document.getElementById('pay-modal-body');
+    const payModalClose = payModal.querySelector('.modal-close');
+    const payModalBackdrop = payModal.querySelector('.modal-backdrop');
+
+    function openPayModal(method) {
+      const handle = method.handle || '';
+      const linkHtml = method.link ? `<a class="small-link" href="${method.link}" target="_blank" rel="noreferrer">Pay link</a>` : '';
+      payModalBody.innerHTML = `
+        <div class="modal-pay-card">
+          <div class="modal-head">
+            <div class="label">
+              <span class="chip big-chip">${(method.label || '?').slice(0,1).toUpperCase()}</span>
+              <div>
+                <div class="detail-label pay-name">${method.label}</div>
+                ${linkHtml}
+              </div>
+            </div>
+            <div class="copy-wrap">
+              <button class="ghost-btn sm" data-copy="${handle}">Copy tag</button>
+              <button class="ghost-btn sm" data-copy="${method.link || ''}" ${method.link ? '' : 'disabled'}>Copy link</button>
+            </div>
+          </div>
+          <div class="modal-body-grid">
+            <div class="detail-column">
+              <div class="detail-label">Pay tag / email</div>
+              <div class="modal-handle">${handle}</div>
+            </div>
+            <div class="qr-box">${method.qrCode ? `<img src="${method.qrCode}" alt="QR for ${method.label}">` : '<div class="muted">No QR provided</div>'}</div>
+          </div>
+        </div>
+      `;
+      payModalBody.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy') || '';
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = btn.getAttribute('data-copy') === method.handle ? 'Copy tag' : 'Copy link'), 1200);
+          } catch {
+            btn.textContent = 'Copy failed';
+            setTimeout(() => (btn.textContent = btn.getAttribute('data-copy') === method.handle ? 'Copy tag' : 'Copy link'), 1200);
+          }
+        });
+      });
+      payModal.classList.add('open');
+      payModal.setAttribute('aria-hidden','false');
+    }
+
+    function closePayModal() {
+      payModal.classList.remove('open');
+      payModal.setAttribute('aria-hidden','true');
+      payModalBody.innerHTML = '';
+    }
+
+    payModalClose.addEventListener('click', closePayModal);
+    payModalBackdrop.addEventListener('click', closePayModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && payModal.classList.contains('open')) closePayModal();
+    });
+
+    async function loadPayments() {
+      try {
+        const res = await fetch('/api/payments');
+        if (!res.ok) throw new Error('Failed to load payments');
+        const data = await res.json();
+        if (!data.length) {
+          noPayments.hidden = false;
+          return;
+        }
+        noPayments.hidden = true;
+        paymentList.innerHTML = '';
+        data.forEach(m => {
+          const item = document.createElement('div');
+          item.className = 'payment-pill';
+          item.innerHTML = `
+            <div class="pay-cta-row">
+              <button class="pay-chip-button" type="button">
+                <span class="chip">${(m.label || '?').slice(0,1).toUpperCase()}</span>
+                <span>${m.label}</span>
+              </button>
+            </div>
+          `;
+          const cta = item.querySelector('.pay-chip-button');
+          cta.addEventListener('click', () => openPayModal(m));
+          paymentList.appendChild(item);
+        });
+      } catch (err) {
+        paymentStatus.textContent = 'Error: ' + err.message;
+      }
+    }
+
+    loadPayments();
+  </script>
+</body>
+</html>

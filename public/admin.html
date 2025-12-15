@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PuppySpot Admin</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body dashboard-shell">
+  <aside class="dash-sidebar">
+    <div class="sidebar-brand">
+      <a href="/" aria-label="Back to site">
+        <span class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 48" role="presentation" focusable="false">
+            <path d="M26.4 4.6C19.3.9 10.6 3.4 7 10.6c-2.2 4.4-2.2 9.9 2.7 16.5 4 5.3 13.4 12.8 20.3 19 2.8 2.5 7 2.5 9.8 0 6.9-6.2 16.3-13.8 20.3-19 4.9-6.6 4.9-12.1 2.7-16.5C59.2 3.4 50.5.9 43.4 4.6a12.1 12.1 0 0 0-5.7 7.5 12.1 12.1 0 0 0-11.3-7.5z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo-text">PuppySpot Admin</span>
+      </a>
+    </div>
+    <nav class="sidebar-nav" id="nav-links">
+      <div class="nav-section">Management</div>
+      <a class="nav-link active" data-target="section-submissions" href="#"><span class="nav-icon">✉</span><span>Contact submissions</span></a>
+      <a class="nav-link" data-target="section-add" href="#"><span class="nav-icon">➕</span><span>Add a new puppy</span></a>
+      <a class="nav-link" data-target="section-list" href="#"><span class="nav-icon">📋</span><span>Puppy list</span></a>
+      <a class="nav-link" data-target="section-contact" href="#"><span class="nav-icon">☎</span><span>Contact info</span></a>
+      <a class="nav-link" data-target="section-payments" href="#"><span class="nav-icon">💳</span><span>Payment methods</span></a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <header class="dash-header">
+      <div>
+        <h1>Admin dashboard</h1>
+        <p class="muted">Manage submissions, puppies, contact info, and payments. Sidebar stays put so you can jump quickly.</p>
+      </div>
+    </header>
+
+    <section class="admin-section" id="section-submissions" data-section>
+      <div class="admin-panel wide">
+        <div class="list-head">
+          <div>
+            <h2>Contact submissions</h2>
+            <p class="muted">Recent inquiries from the detail page.</p>
+          </div>
+        </div>
+        <div id="submission-list" class="puppy-list" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section class="admin-section hidden" id="section-add" data-section>
+      <div class="admin-panel">
+        <div>
+          <h2 id="form-title">Add a new puppy</h2>
+          <p class="muted">Populate the homepage with new puppies. Use full image URLs. Fields marked * are required.</p>
+        </div>
+        <form id="puppy-form" class="admin-form">
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label>
+              <span>Name *</span>
+              <input name="name" required placeholder="Molly">
+            </label>
+            <label>
+              <span>Breed *</span>
+              <input name="breed" required placeholder="Shih Tzu">
+            </label>
+            <label>
+              <span>Gender *</span>
+              <select name="gender" required>
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </label>
+            <label>
+              <span>Age (weeks) *</span>
+              <input name="ageWeeks" type="number" min="1" max="104" required placeholder="10">
+            </label>
+            <label>
+              <span>Price</span>
+              <input name="price" type="number" min="0" step="1" placeholder="4951">
+            </label>
+            <label>
+              <span>Birthday</span>
+              <input name="birthday" type="date">
+            </label>
+            <label>
+              <span>Mom weight</span>
+              <input name="momWeight" placeholder="100-110 lbs">
+            </label>
+            <label>
+              <span>Dad weight</span>
+              <input name="dadWeight" placeholder="110-120 lbs">
+            </label>
+            <label>
+              <span>Color</span>
+              <input name="color" placeholder="Black & Mahogany">
+            </label>
+            <label>
+              <span>Variety</span>
+              <input name="variety" placeholder="American and German">
+            </label>
+            <label>
+              <span>Registry</span>
+              <input name="registry" placeholder="AKC registered">
+            </label>
+            <label class="full-width">
+              <span>Primary image URL *</span>
+              <input name="image" type="url" required placeholder="https://...">
+            </label>
+            <label class="full-width upload-row">
+              <span>Or upload primary image</span>
+              <input type="file" accept="image/*" id="upload-image">
+              <small class="muted">We'll embed as data URL for storage.</small>
+              <div id="image-preview" class="preview-box" aria-live="polite"></div>
+            </label>
+            <label class="full-width">
+              <span>Gallery (comma-separated URLs)</span>
+              <textarea name="gallery" rows="2" placeholder="url1, url2"></textarea>
+            </label>
+            <label class="full-width">
+              <span>Primary video URL (optional)</span>
+              <input name="videoUrl" type="url" placeholder="https://...">
+            </label>
+            <label class="full-width upload-row">
+              <span>Or upload primary video</span>
+              <input type="file" accept="video/*" id="upload-video">
+              <small class="muted">We'll embed as data URL for storage.</small>
+              <div id="video-preview" class="preview-box" aria-live="polite"></div>
+            </label>
+            <label class="full-width">
+              <span>Description</span>
+              <textarea name="description" rows="3" placeholder="Puppy description"></textarea>
+            </label>
+            <label>
+              <span>Breeder name</span>
+              <input name="breederName" placeholder="Sonny and Amy">
+            </label>
+            <label>
+              <span>Breeder since</span>
+              <input name="breederSince" placeholder="13 years breeding">
+            </label>
+            <label>
+              <span>Badge banner</span>
+              <input name="badgeBanner" placeholder="Champion bloodline">
+            </label>
+            <label class="checkbox-row">
+              <input name="badgeVideo" type="checkbox">
+              <span>Has video badge</span>
+            </label>
+            <label class="full-width">
+              <span>Highlights (comma-separated)</span>
+              <textarea name="highlights" rows="2" placeholder="10-year health commitment, Microchip"></textarea>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Save puppy</button>
+            <button class="ghost-btn" type="button" id="cancel-edit" hidden>Cancel edit</button>
+            <span id="status" class="status-text" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-section hidden" id="section-list" data-section>
+      <div class="admin-panel">
+        <div class="list-head">
+          <div>
+            <h2>Puppy list</h2>
+            <p class="muted">Click edit to open the form; delete removes the entry.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="ghost-btn" id="refresh-list" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="puppy-list" class="puppy-list"></div>
+        <div class="status-text" id="list-status"></div>
+      </div>
+    </section>
+
+    <section class="admin-section hidden" id="section-contact" data-section>
+      <div class="admin-panel">
+        <div class="list-head">
+          <div>
+            <h2>Contact info</h2>
+            <p class="muted">Shown on puppy details pages.</p>
+          </div>
+        </div>
+        <form id="contact-form" class="admin-form">
+          <div class="form-grid">
+            <label>
+              <span>Phone</span>
+              <input name="phone" placeholder="(888) 671-0518">
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="concierge@puppyspot.com">
+            </label>
+            <label class="full-width">
+              <span>Hours</span>
+              <input name="hours" placeholder="Daily from 8 AM to Midnight">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Save contact</button>
+            <span id="contact-status" class="status-text" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-section hidden" id="section-payments" data-section>
+      <div class="admin-panel">
+        <div class="list-head">
+          <div>
+            <h2>Payment methods</h2>
+            <p class="muted">Displayed on puppy details pages.</p>
+          </div>
+        </div>
+        <form id="payment-form" class="admin-form">
+          <input type="hidden" name="paymentId" />
+          <div class="form-grid">
+            <label>
+              <span>Label</span>
+              <input name="label" placeholder="PayPal" required>
+            </label>
+            <label>
+              <span>Handle</span>
+              <input name="handle" placeholder="@PuppySpot" required>
+            </label>
+            <label class="full-width">
+              <span>Link (optional)</span>
+              <input name="link" placeholder="https://...">
+            </label>
+            <label class="full-width upload-row">
+              <span>QR code (optional)</span>
+              <input type="file" accept="image/*" id="pay-qr-upload">
+              <small class="muted">Upload a QR image for this payment.</small>
+              <div id="pay-qr-preview" class="preview-box" aria-live="polite"></div>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="primary-btn" id="payment-submit" type="submit">Add payment method</button>
+            <button class="ghost-btn" id="payment-cancel" type="button" hidden>Cancel edit</button>
+            <span id="payment-status" class="status-text" role="status"></span>
+          </div>
+        </form>
+        <div id="payment-list" class="puppy-list" style="margin-top:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="submission-modal" aria-hidden="true" role="dialog" aria-labelledby="submission-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h3 id="submission-title">Submission details</h3>
+      <div id="submission-fields" class="detail-grid"></div>
+      <div class="status-text" id="submission-status"></div>
+    </div>
+  </div>
+
+  <script>
+    // Navigation and section switching
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('[data-section]');
+    function showSection(id) {
+      sections.forEach(sec => sec.classList.toggle('hidden', sec.id !== id));
+      navLinks.forEach(link => {
+        const target = link.getAttribute('data-target');
+        link.classList.toggle('active', target === id);
+      });
+    }
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = link.getAttribute('data-target');
+        showSection(target);
+        if (target === 'section-submissions' && !loaded.submissions) loadSubmissions();
+        if (target === 'section-list' && !loaded.puppies) loadList();
+        if (target === 'section-contact' && !loaded.contact) loadContact();
+        if (target === 'section-payments' && !loaded.payments) loadPayments();
+      });
+    });
+
+    // Shared state
+    let puppies = [];
+    let payments = [];
+    let submissions = [];
+    const loaded = { submissions: false, puppies: false, contact: false, payments: false };
+
+    // Submission modal elements
+    const submissionList = document.getElementById('submission-list');
+    const submissionModal = document.getElementById('submission-modal');
+    const submissionFields = document.getElementById('submission-fields');
+    const submissionClose = submissionModal.querySelector('.modal-close');
+    const submissionBackdrop = submissionModal.querySelector('.modal-backdrop');
+    const submissionStatus = document.getElementById('submission-status');
+
+    function closeSubmissionModal() {
+      submissionModal.classList.remove('open');
+      submissionModal.setAttribute('aria-hidden', 'true');
+      submissionFields.innerHTML = '';
+      submissionStatus.textContent = '';
+    }
+    submissionClose.addEventListener('click', closeSubmissionModal);
+    submissionBackdrop.addEventListener('click', closeSubmissionModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && submissionModal.classList.contains('open')) closeSubmissionModal();
+    });
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        submissionStatus.textContent = 'Copied!';
+        setTimeout(() => (submissionStatus.textContent = ''), 1200);
+      } catch {
+        submissionStatus.textContent = 'Copy not supported';
+        setTimeout(() => (submissionStatus.textContent = ''), 1500);
+      }
+    }
+
+    function openSubmissionModal(sub) {
+      submissionFields.innerHTML = '';
+      const rows = [
+        ['Name', sub.name],
+        ['Email', sub.email],
+        ['Phone', sub.phone],
+        ['Address', `${sub.address} ${sub.apt || ''}`.trim()],
+        ['ZIP', sub.zip],
+        ['State', sub.state],
+        ['Puppy', sub.puppyName || 'N/A'],
+        ['Submitted', new Date(sub.createdAt || Date.now()).toLocaleString()]
+      ];
+      rows.forEach(([label, value]) => {
+        const row = document.createElement('div');
+        row.className = 'detail-row';
+        row.innerHTML = `
+          <div>
+            <div class="detail-label">${label}</div>
+            <div class="detail-value">${value}</div>
+          </div>
+          <button class="ghost-btn sm" type="button">Copy</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => copyText(value));
+        submissionFields.appendChild(row);
+      });
+      submissionModal.classList.add('open');
+      submissionModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function renderSubmissions() {
+      submissionList.innerHTML = '';
+      if (!submissions.length) {
+        submissionList.innerHTML = '<p class="muted">No submissions yet.</p>';
+        return;
+      }
+      submissions.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'puppy-row';
+        const date = new Date(s.createdAt || Date.now()).toLocaleString();
+        card.innerHTML = `
+          <div class="row-main">
+            <div>
+              <strong>${s.name}</strong> <span class="muted">(${s.state})</span>
+              <div class="muted">${s.email} • ${s.phone}</div>
+              <div class="muted">${s.address} ${s.apt ? s.apt : ''}</div>
+              <div class="muted">${s.zip} ${s.puppyName ? ' • ' + s.puppyName : ''}</div>
+            </div>
+          </div>
+          <div class="muted" style="font-size:12px;">${date}</div>
+        `;
+        card.addEventListener('click', () => openSubmissionModal(s));
+        submissionList.appendChild(card);
+      });
+    }
+
+    async function loadSubmissions() {
+      const res = await fetch('/api/contact-submissions');
+      if (!res.ok) throw new Error('Failed to load submissions');
+      submissions = await res.json();
+      loaded.submissions = true;
+      renderSubmissions();
+    }
+
+    // Add / edit puppy form
+    const form = document.getElementById('puppy-form');
+    const statusEl = document.getElementById('status');
+    const uploadImage = document.getElementById('upload-image');
+    const uploadVideo = document.getElementById('upload-video');
+    const imgPreview = document.getElementById('image-preview');
+    const vidPreview = document.getElementById('video-preview');
+    const cancelEditBtn = document.getElementById('cancel-edit');
+    const formTitle = document.getElementById('form-title');
+
+    function toArray(str) {
+      return (str || "").split(",").map(s => s.trim()).filter(Boolean);
+    }
+
+    function populateForm(puppy) {
+      form.elements.id.value = puppy.id || "";
+      form.elements.name.value = puppy.name || "";
+      form.elements.breed.value = puppy.breed || "";
+      form.elements.gender.value = puppy.gender || "";
+      form.elements.ageWeeks.value = puppy.ageWeeks || "";
+      form.elements.price.value = puppy.price || "";
+      form.elements.birthday.value = puppy.birthday ? puppy.birthday.substring(0,10) : "";
+      form.elements.momWeight.value = puppy.momWeight || "";
+      form.elements.dadWeight.value = puppy.dadWeight || "";
+      form.elements.color.value = puppy.color || "";
+      form.elements.variety.value = puppy.variety || "";
+      form.elements.registry.value = puppy.registry || "";
+      form.elements.image.value = puppy.image || "";
+      form.elements.gallery.value = (puppy.gallery || []).join(", ");
+      form.elements.description.value = puppy.description || "";
+      form.elements.breederName.value = puppy.breederName || "";
+      form.elements.breederSince.value = puppy.breederSince || "";
+      form.elements.badgeBanner.value = puppy.badgeBanner || "";
+      form.elements.badgeVideo.checked = !!puppy.badgeVideo;
+      form.elements.highlights.value = (puppy.highlights || []).join(", ");
+      form.elements.videoUrl.value = puppy.videoUrl || "";
+      formTitle.textContent = puppy.id ? "Edit puppy" : "Add a new puppy";
+      cancelEditBtn.hidden = !puppy.id;
+      imgPreview.innerHTML = puppy.image ? `<img src="${puppy.image}" alt="Preview">` : '';
+      vidPreview.innerHTML = puppy.videoUrl ? `<video src="${puppy.videoUrl}" controls></video>` : '';
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    uploadImage.addEventListener('change', async (e) => {
+      const fileList = e.target && e.target.files;
+      const file = fileList && fileList[0];
+      if (!file) return;
+      statusEl.textContent = 'Processing image...';
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        form.elements.image.value = dataUrl;
+        imgPreview.innerHTML = `<img src="${dataUrl}" alt="Preview">`;
+        statusEl.textContent = 'Image ready';
+      } catch (err) {
+        statusEl.textContent = 'Failed to process image';
+      }
+    });
+
+    uploadVideo.addEventListener('change', async (e) => {
+      const fileList = e.target && e.target.files;
+      const file = fileList && fileList[0];
+      if (!file) return;
+      statusEl.textContent = 'Processing video...';
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        form.elements.videoUrl.value = dataUrl;
+        vidPreview.innerHTML = `<video src="${dataUrl}" controls></video>`;
+        statusEl.textContent = 'Video ready';
+      } catch (err) {
+        statusEl.textContent = 'Failed to process video';
+      }
+    });
+
+    cancelEditBtn.addEventListener('click', () => {
+      form.reset();
+      populateForm({});
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Saving...';
+      const formData = new FormData(form);
+      const getVal = (field) => {
+        const val = formData.get(field);
+        return val ? String(val).trim() : '';
+      };
+      const payload = {
+        id: getVal('id') || undefined,
+        name: getVal('name'),
+        breed: getVal('breed'),
+        gender: formData.get('gender'),
+        ageWeeks: Number(formData.get('ageWeeks')),
+        price: Number(formData.get('price')) || undefined,
+        birthday: formData.get('birthday') || undefined,
+        momWeight: getVal('momWeight'),
+        dadWeight: getVal('dadWeight'),
+        color: getVal('color'),
+        variety: getVal('variety'),
+        registry: getVal('registry'),
+        image: getVal('image'),
+        gallery: toArray(formData.get('gallery')),
+        videoUrl: getVal('videoUrl'),
+        description: getVal('description'),
+        breederName: getVal('breederName'),
+        breederSince: getVal('breederSince'),
+        badgeBanner: getVal('badgeBanner'),
+        badgeVideo: formData.get('badgeVideo') === 'on',
+        highlights: toArray(formData.get('highlights'))
+      };
+
+      try {
+        const method = payload.id ? 'PUT' : 'POST';
+        const url = payload.id ? '/api/puppies/' + encodeURIComponent(payload.id) : '/api/puppies';
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const error = await res.json().catch(() => ({}));
+          throw new Error(error.error || 'Failed to save');
+        }
+        statusEl.textContent = payload.id ? 'Updated!' : 'Added!';
+        if (!payload.id) {
+          form.reset();
+          populateForm({});
+        }
+        // Refresh list data
+        loadList().catch(() => {});
+        loaded.puppies = true;
+      } catch (err) {
+        statusEl.textContent = 'Error: ' + err.message;
+      }
+    });
+
+    async function loadForEdit(id) {
+      const res = await fetch('/api/puppies/' + encodeURIComponent(id));
+      if (!res.ok) return;
+      const puppy = await res.json();
+      populateForm(puppy);
+      showSection('section-add');
+    }
+
+    // Puppy list
+    const listEl = document.getElementById('puppy-list');
+    const listStatus = document.getElementById('list-status');
+    const refreshBtn = document.getElementById('refresh-list');
+
+    function renderList() {
+      listEl.innerHTML = '';
+      if (!puppies.length) {
+        listEl.innerHTML = '<p class="muted">No puppies yet.</p>';
+        return;
+      }
+      puppies.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'puppy-row';
+        card.innerHTML = `
+          <div class="row-main">
+            <img src="${p.image}" alt="${p.name}" />
+            <div>
+              <strong>${p.name}</strong>
+              <div class="muted">${p.breed}</div>
+            </div>
+          </div>
+          <div class="row-actions">
+            <button class="ghost-btn sm edit">Edit</button>
+            <button class="ghost-btn sm danger delete">Delete</button>
+          </div>
+        `;
+        card.querySelector('.delete').addEventListener('click', () => handleDelete(p.id));
+        card.querySelector('.edit').addEventListener('click', () => loadForEdit(p.id));
+        listEl.appendChild(card);
+      });
+    }
+
+    async function loadList() {
+      const res = await fetch('/api/puppies');
+      if (!res.ok) throw new Error('Failed to load list');
+      puppies = await res.json();
+      loaded.puppies = true;
+      renderList();
+    }
+
+    async function handleDelete(id) {
+      if (!confirm('Delete this puppy?')) return;
+      listStatus.textContent = 'Deleting...';
+      const res = await fetch('/api/puppies/' + encodeURIComponent(id), { method: 'DELETE' });
+      if (!res.ok) {
+        listStatus.textContent = 'Delete failed';
+        return;
+      }
+      puppies = puppies.filter(p => p.id !== id);
+      renderList();
+      listStatus.textContent = 'Deleted';
+    }
+
+    refreshBtn.addEventListener('click', () => loadList().catch(err => { listStatus.textContent = 'Error: ' + err.message; }));
+
+    // Contact info
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+
+    async function loadContact() {
+      const res = await fetch('/api/contact');
+      if (!res.ok) throw new Error('Failed to load contact');
+      const data = await res.json();
+      contactForm.elements.phone.value = data.phone || '';
+      contactForm.elements.email.value = data.email || '';
+      contactForm.elements.hours.value = data.hours || '';
+      loaded.contact = true;
+    }
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      contactStatus.textContent = 'Saving contact...';
+      const formData = new FormData(contactForm);
+      const get = (field) => {
+        const v = formData.get(field);
+        return v ? String(v).trim() : '';
+      };
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: get('phone'),
+            email: get('email'),
+            hours: get('hours')
+          })
+        });
+        if (!res.ok) throw new Error('Failed to save contact');
+        contactStatus.textContent = 'Contact saved';
+      } catch (err) {
+        contactStatus.textContent = 'Error: ' + err.message;
+      }
+    });
+
+    // Payments
+    const paymentList = document.getElementById('payment-list');
+    const paymentForm = document.getElementById('payment-form');
+    const paymentStatus = document.getElementById('payment-status');
+    const paymentSubmit = document.getElementById('payment-submit');
+    const paymentCancel = document.getElementById('payment-cancel');
+    const payQrUpload = document.getElementById('pay-qr-upload');
+    const payQrPreview = document.getElementById('pay-qr-preview');
+
+    function renderPayments() {
+      paymentList.innerHTML = '';
+      if (!payments.length) {
+        paymentList.innerHTML = '<p class="muted">No payment methods yet.</p>';
+        return;
+      }
+      payments.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'payment-row';
+        row.innerHTML = `
+          <div>
+            <strong>${p.label}</strong>
+            <div class="muted">${p.handle}</div>
+            ${p.link ? `<a class="small-link" href="${p.link}" target="_blank" rel="noreferrer">Link</a>` : ''}
+            ${p.qrCode ? `<div class="qr-box"><img src="${p.qrCode}" alt="QR for ${p.label}"></div>` : ''}
+          </div>
+          <div class="row-actions">
+            <button class="ghost-btn sm edit">Edit</button>
+            <button class="ghost-btn sm danger delete">Delete</button>
+          </div>
+        `;
+        row.querySelector('.delete').addEventListener('click', () => deletePayment(p.id));
+        row.querySelector('.edit').addEventListener('click', () => populatePaymentForm(p));
+        paymentList.appendChild(row);
+      });
+    }
+
+    async function loadPayments() {
+      const res = await fetch('/api/payments');
+      if (!res.ok) throw new Error('Failed to load payments');
+      payments = await res.json();
+      loaded.payments = true;
+      renderPayments();
+    }
+
+    async function deletePayment(id) {
+      if (!confirm('Delete this payment method?')) return;
+      paymentStatus.textContent = 'Deleting...';
+      const res = await fetch('/api/payments/' + encodeURIComponent(id), { method: 'DELETE' });
+      if (!res.ok) {
+        paymentStatus.textContent = 'Delete failed';
+        return;
+      }
+      payments = payments.filter(p => p.id !== id);
+      renderPayments();
+      paymentStatus.textContent = 'Deleted';
+    }
+
+    paymentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      paymentStatus.textContent = 'Saving...';
+      const fd = new FormData(paymentForm);
+      const getPay = (field) => {
+        const val = fd.get(field);
+        return val ? String(val).trim() : '';
+      };
+      const id = fd.get('paymentId');
+      const isEdit = !!id;
+      try {
+        const res = await fetch(isEdit ? '/api/payments/' + encodeURIComponent(id) : '/api/payments', {
+          method: isEdit ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            label: getPay('label'),
+            handle: getPay('handle'),
+            link: getPay('link'),
+            qrCode: paymentForm.dataset.qrCode || ''
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || 'Failed to save payment');
+        }
+        const saved = await res.json();
+        if (isEdit) {
+          payments = payments.map(p => p.id === saved.id ? saved : p);
+        } else {
+          payments.push(saved);
+        }
+        renderPayments();
+        paymentForm.reset();
+        paymentForm.elements.paymentId.value = '';
+        paymentSubmit.textContent = 'Add payment method';
+        paymentCancel.hidden = true;
+        paymentStatus.textContent = isEdit ? 'Updated' : 'Saved';
+        paymentForm.dataset.qrCode = '';
+        payQrPreview.innerHTML = '';
+      } catch (err) {
+        paymentStatus.textContent = 'Error: ' + err.message;
+      }
+    });
+
+    function populatePaymentForm(payment) {
+      paymentForm.elements.paymentId.value = payment.id;
+      paymentForm.elements.label.value = payment.label || '';
+      paymentForm.elements.handle.value = payment.handle || '';
+      paymentForm.elements.link.value = payment.link || '';
+      paymentForm.dataset.qrCode = payment.qrCode || '';
+      payQrPreview.innerHTML = payment.qrCode ? `<img src="${payment.qrCode}" alt="QR preview">` : '';
+      paymentSubmit.textContent = 'Update payment';
+      paymentCancel.hidden = false;
+    }
+
+    paymentCancel.addEventListener('click', () => {
+      paymentForm.reset();
+      paymentForm.elements.paymentId.value = '';
+      paymentSubmit.textContent = 'Add payment method';
+      paymentCancel.hidden = true;
+      paymentStatus.textContent = '';
+      paymentForm.dataset.qrCode = '';
+      payQrPreview.innerHTML = '';
+    });
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    payQrUpload.addEventListener('change', async (e) => {
+      const fileList = e.target && e.target.files;
+      const file = fileList && fileList[0];
+      if (!file) return;
+      paymentStatus.textContent = 'Processing QR...';
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        paymentForm.dataset.qrCode = dataUrl;
+        payQrPreview.innerHTML = `<img src="${dataUrl}" alt="QR preview">`;
+        paymentStatus.textContent = 'QR ready';
+      } catch (err) {
+        paymentStatus.textContent = 'Failed to process QR';
+      }
+    });
+
+    // Initial load: show submissions and fetch data
+    showSection('section-submissions');
+    loadSubmissions().catch(err => {
+      submissionList.innerHTML = '<p class="muted">Failed to load submissions.</p>';
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

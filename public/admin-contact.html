@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact info | Admin</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="/admin.html" class="logo" aria-label="Admin home">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48" role="presentation" focusable="false">
+              <path d="M26.4 4.6C19.3.9 10.6 3.4 7 10.6c-2.2 4.4-2.2 9.9 2.7 16.5 4 5.3 13.4 12.8 20.3 19 2.8 2.5 7 2.5 9.8 0 6.9-6.2 16.3-13.8 20.3-19 4.9-6.6 4.9-12.1 2.7-16.5C59.2 3.4 50.5.9 43.4 4.6a12.1 12.1 0 0 0-5.7 7.5 12.1 12.1 0 0 0-11.3-7.5z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo-text">PuppySpot Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main container">
+    <div class="admin-panel">
+      <div class="list-head">
+        <div>
+          <h2>Contact info</h2>
+          <p class="muted">Shown on puppy details pages.</p>
+        </div>
+      </div>
+      <form id="contact-form" class="admin-form">
+        <div class="form-grid">
+          <label>
+            <span>Phone</span>
+            <input name="phone" placeholder="(888) 671-0518">
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" placeholder="concierge@puppyspot.com">
+          </label>
+          <label class="full-width">
+            <span>Hours</span>
+            <input name="hours" placeholder="Daily from 8 AM to Midnight">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">Save contact</button>
+          <span id="contact-status" class="status-text" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+
+    async function loadContact() {
+      const res = await fetch('/api/contact');
+      if (!res.ok) throw new Error('Failed to load contact');
+      const data = await res.json();
+      contactForm.elements.phone.value = data.phone || '';
+      contactForm.elements.email.value = data.email || '';
+      contactForm.elements.hours.value = data.hours || '';
+    }
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      contactStatus.textContent = 'Saving contact...';
+      const formData = new FormData(contactForm);
+      const get = (field) => {
+        const v = formData.get(field);
+        return v ? String(v).trim() : '';
+      };
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: get('phone'),
+            email: get('email'),
+            hours: get('hours')
+          })
+        });
+        if (!res.ok) throw new Error('Failed to save contact');
+        contactStatus.textContent = 'Contact saved';
+      } catch (err) {
+        contactStatus.textContent = 'Error: ' + err.message;
+      }
+    });
+
+    loadContact().catch(err => { contactStatus.textContent = 'Error: ' + err.message; });
+  </script>
+</body>
+</html>

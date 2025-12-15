@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment methods | Admin</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="/admin.html" class="logo" aria-label="Admin home">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48" role="presentation" focusable="false">
+              <path d="M26.4 4.6C19.3.9 10.6 3.4 7 10.6c-2.2 4.4-2.2 9.9 2.7 16.5 4 5.3 13.4 12.8 20.3 19 2.8 2.5 7 2.5 9.8 0 6.9-6.2 16.3-13.8 20.3-19 4.9-6.6 4.9-12.1 2.7-16.5C59.2 3.4 50.5.9 43.4 4.6a12.1 12.1 0 0 0-5.7 7.5 12.1 12.1 0 0 0-11.3-7.5z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo-text">PuppySpot Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main container">
+    <div class="admin-panel">
+      <div class="list-head">
+        <div>
+          <h2>Payment methods</h2>
+          <p class="muted">Displayed on puppy details pages.</p>
+        </div>
+      </div>
+      <form id="payment-form" class="admin-form">
+        <input type="hidden" name="paymentId" />
+        <div class="form-grid">
+          <label>
+            <span>Label</span>
+            <input name="label" placeholder="PayPal" required>
+          </label>
+          <label>
+            <span>Handle</span>
+            <input name="handle" placeholder="@PuppySpot" required>
+          </label>
+          <label class="full-width">
+            <span>Link (optional)</span>
+            <input name="link" placeholder="https://...">
+          </label>
+          <label class="full-width upload-row">
+            <span>QR code (optional)</span>
+            <input type="file" accept="image/*" id="qr-upload">
+            <small class="muted">Upload a QR image for this payment.</small>
+            <div id="qr-preview" class="preview-box" aria-live="polite"></div>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" id="payment-submit" type="submit">Add payment method</button>
+          <button class="ghost-btn" id="payment-cancel" type="button" hidden>Cancel edit</button>
+          <span id="payment-status" class="status-text" role="status"></span>
+        </div>
+      </form>
+      <div id="payment-list" class="puppy-list" style="margin-top:10px;"></div>
+    </div>
+  </main>
+
+  <script>
+    const paymentList = document.getElementById('payment-list');
+    const paymentForm = document.getElementById('payment-form');
+  const paymentStatus = document.getElementById('payment-status');
+  const paymentSubmit = document.getElementById('payment-submit');
+  const paymentCancel = document.getElementById('payment-cancel');
+  const qrUpload = document.getElementById('qr-upload');
+  const qrPreview = document.getElementById('qr-preview');
+  let payments = [];
+
+  function renderPayments() {
+    paymentList.innerHTML = '';
+    if (!payments.length) {
+        paymentList.innerHTML = '<p class="muted">No payment methods yet.</p>';
+        return;
+      }
+      payments.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'payment-row';
+        row.innerHTML = `
+          <div>
+            <strong>${p.label}</strong>
+            <div class="muted">${p.handle}</div>
+            ${p.link ? `<a class="small-link" href="${p.link}" target="_blank" rel="noreferrer">Link</a>` : ''}
+            ${p.qrCode ? `<div class="qr-box"><img src="${p.qrCode}" alt="QR for ${p.label}"></div>` : ''}
+          </div>
+          <div class="row-actions">
+            <button class="ghost-btn sm edit">Edit</button>
+            <button class="ghost-btn sm danger delete">Delete</button>
+          </div>
+        `;
+        row.querySelector('.delete').addEventListener('click', () => deletePayment(p.id));
+        row.querySelector('.edit').addEventListener('click', () => populatePaymentForm(p));
+        paymentList.appendChild(row);
+      });
+    }
+
+    async function loadPayments() {
+      const res = await fetch('/api/payments');
+      if (!res.ok) throw new Error('Failed to load payments');
+      payments = await res.json();
+      renderPayments();
+    }
+
+    async function deletePayment(id) {
+      if (!confirm('Delete this payment method?')) return;
+      paymentStatus.textContent = 'Deleting...';
+      const res = await fetch('/api/payments/' + encodeURIComponent(id), { method: 'DELETE' });
+      if (!res.ok) {
+        paymentStatus.textContent = 'Delete failed';
+        return;
+      }
+      payments = payments.filter(p => p.id !== id);
+      renderPayments();
+      paymentStatus.textContent = 'Deleted';
+    }
+
+    paymentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      paymentStatus.textContent = 'Saving...';
+      const fd = new FormData(paymentForm);
+      const getPay = (field) => {
+        const val = fd.get(field);
+        return val ? String(val).trim() : '';
+      };
+      const id = fd.get('paymentId');
+      const isEdit = !!id;
+      try {
+        const res = await fetch(isEdit ? '/api/payments/' + encodeURIComponent(id) : '/api/payments', {
+          method: isEdit ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            label: getPay('label'),
+            handle: getPay('handle'),
+            link: getPay('link'),
+            qrCode: paymentForm.dataset.qrCode || ''
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || 'Failed to save payment');
+        }
+        const saved = await res.json();
+        if (isEdit) {
+          payments = payments.map(p => p.id === saved.id ? saved : p);
+        } else {
+          payments.push(saved);
+        }
+        renderPayments();
+        paymentForm.reset();
+        paymentForm.elements.paymentId.value = '';
+        paymentSubmit.textContent = 'Add payment method';
+        paymentCancel.hidden = true;
+        paymentForm.dataset.qrCode = '';
+        qrPreview.innerHTML = '';
+        paymentStatus.textContent = isEdit ? 'Updated' : 'Saved';
+      } catch (err) {
+        paymentStatus.textContent = 'Error: ' + err.message;
+      }
+    });
+
+  function populatePaymentForm(payment) {
+    paymentForm.elements.paymentId.value = payment.id;
+    paymentForm.elements.label.value = payment.label || '';
+    paymentForm.elements.handle.value = payment.handle || '';
+    paymentForm.elements.link.value = payment.link || '';
+    paymentForm.dataset.qrCode = payment.qrCode || '';
+    qrPreview.innerHTML = payment.qrCode ? `<img src="${payment.qrCode}" alt="QR preview">` : '';
+    paymentSubmit.textContent = 'Update payment';
+    paymentCancel.hidden = false;
+  }
+
+    paymentCancel.addEventListener('click', () => {
+      paymentForm.reset();
+      paymentForm.elements.paymentId.value = '';
+      paymentSubmit.textContent = 'Add payment method';
+      paymentCancel.hidden = true;
+      paymentStatus.textContent = '';
+      paymentForm.dataset.qrCode = '';
+      qrPreview.innerHTML = '';
+    });
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    qrUpload.addEventListener('change', async (e) => {
+      const fileList = e.target && e.target.files;
+      const file = fileList && fileList[0];
+      if (!file) return;
+      paymentStatus.textContent = 'Processing QR...';
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        paymentForm.dataset.qrCode = dataUrl;
+        qrPreview.innerHTML = `<img src="${dataUrl}" alt="QR preview">`;
+        paymentStatus.textContent = 'QR ready';
+      } catch (err) {
+        paymentStatus.textContent = 'Failed to process QR';
+      }
+    });
+
+    loadPayments().catch(err => { paymentStatus.textContent = 'Error: ' + err.message; });
+  </script>
+</body>
+</html>

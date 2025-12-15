@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Puppy | Admin</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="/admin.html" class="logo" aria-label="Admin home">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48" role="presentation" focusable="false">
+              <path d="M26.4 4.6C19.3.9 10.6 3.4 7 10.6c-2.2 4.4-2.2 9.9 2.7 16.5 4 5.3 13.4 12.8 20.3 19 2.8 2.5 7 2.5 9.8 0 6.9-6.2 16.3-13.8 20.3-19 4.9-6.6 4.9-12.1 2.7-16.5C59.2 3.4 50.5.9 43.4 4.6a12.1 12.1 0 0 0-5.7 7.5 12.1 12.1 0 0 0-11.3-7.5z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo-text">PuppySpot Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main container">
+    <div class="admin-panel">
+      <div>
+        <h1 id="form-title">Add a new puppy</h1>
+        <p class="muted">Populate the homepage with new puppies. Use full image URLs. Fields marked * are required.</p>
+      </div>
+      <form id="puppy-form" class="admin-form">
+        <input type="hidden" name="id" />
+        <div class="form-grid">
+          <label>
+            <span>Name *</span>
+            <input name="name" required placeholder="Molly">
+          </label>
+          <label>
+            <span>Breed *</span>
+            <input name="breed" required placeholder="Shih Tzu">
+          </label>
+          <label>
+            <span>Gender *</span>
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </label>
+          <label>
+            <span>Age (weeks) *</span>
+            <input name="ageWeeks" type="number" min="1" max="104" required placeholder="10">
+          </label>
+          <label>
+            <span>Price</span>
+            <input name="price" type="number" min="0" step="1" placeholder="4951">
+          </label>
+          <label>
+            <span>Birthday</span>
+            <input name="birthday" type="date">
+          </label>
+          <label>
+            <span>Mom weight</span>
+            <input name="momWeight" placeholder="100-110 lbs">
+          </label>
+          <label>
+            <span>Dad weight</span>
+            <input name="dadWeight" placeholder="110-120 lbs">
+          </label>
+          <label>
+            <span>Color</span>
+            <input name="color" placeholder="Black & Mahogany">
+          </label>
+          <label>
+            <span>Variety</span>
+            <input name="variety" placeholder="American and German">
+          </label>
+          <label>
+            <span>Registry</span>
+            <input name="registry" placeholder="AKC registered">
+          </label>
+          <label class="full-width">
+            <span>Primary image URL *</span>
+            <input name="image" type="url" required placeholder="https://...">
+          </label>
+          <label class="full-width upload-row">
+            <span>Or upload primary image</span>
+            <input type="file" accept="image/*" id="upload-image">
+            <small class="muted">We'll embed as data URL for storage.</small>
+            <div id="image-preview" class="preview-box" aria-live="polite"></div>
+          </label>
+          <label class="full-width">
+            <span>Gallery (comma-separated URLs)</span>
+            <textarea name="gallery" rows="2" placeholder="url1, url2"></textarea>
+          </label>
+          <label class="full-width">
+            <span>Primary video URL (optional)</span>
+            <input name="videoUrl" type="url" placeholder="https://...">
+          </label>
+          <label class="full-width upload-row">
+            <span>Or upload primary video</span>
+            <input type="file" accept="video/*" id="upload-video">
+            <small class="muted">We'll embed as data URL for storage.</small>
+            <div id="video-preview" class="preview-box" aria-live="polite"></div>
+          </label>
+          <label class="full-width">
+            <span>Description</span>
+            <textarea name="description" rows="3" placeholder="Puppy description"></textarea>
+          </label>
+          <label>
+            <span>Breeder name</span>
+            <input name="breederName" placeholder="Sonny and Amy">
+          </label>
+          <label>
+            <span>Breeder since</span>
+            <input name="breederSince" placeholder="13 years breeding">
+          </label>
+          <label>
+            <span>Badge banner</span>
+            <input name="badgeBanner" placeholder="Champion bloodline">
+          </label>
+          <label class="checkbox-row">
+            <input name="badgeVideo" type="checkbox">
+            <span>Has video badge</span>
+          </label>
+          <label class="full-width">
+            <span>Highlights (comma-separated)</span>
+            <textarea name="highlights" rows="2" placeholder="10-year health commitment, Microchip"></textarea>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">Save puppy</button>
+          <button class="ghost-btn" type="button" id="cancel-edit" hidden>Cancel edit</button>
+          <span id="status" class="status-text" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('puppy-form');
+    const statusEl = document.getElementById('status');
+    const uploadImage = document.getElementById('upload-image');
+    const uploadVideo = document.getElementById('upload-video');
+    const imgPreview = document.getElementById('image-preview');
+    const vidPreview = document.getElementById('video-preview');
+    const cancelEditBtn = document.getElementById('cancel-edit');
+    const formTitle = document.getElementById('form-title');
+
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get('id');
+
+    function toArray(str) {
+      return (str || "").split(",").map(s => s.trim()).filter(Boolean);
+    }
+
+    function populateForm(puppy) {
+      form.elements.id.value = puppy.id || "";
+      form.elements.name.value = puppy.name || "";
+      form.elements.breed.value = puppy.breed || "";
+      form.elements.gender.value = puppy.gender || "";
+      form.elements.ageWeeks.value = puppy.ageWeeks || "";
+      form.elements.price.value = puppy.price || "";
+      form.elements.birthday.value = puppy.birthday ? puppy.birthday.substring(0,10) : "";
+      form.elements.momWeight.value = puppy.momWeight || "";
+      form.elements.dadWeight.value = puppy.dadWeight || "";
+      form.elements.color.value = puppy.color || "";
+      form.elements.variety.value = puppy.variety || "";
+      form.elements.registry.value = puppy.registry || "";
+      form.elements.image.value = puppy.image || "";
+      form.elements.gallery.value = (puppy.gallery || []).join(", ");
+      form.elements.description.value = puppy.description || "";
+      form.elements.breederName.value = puppy.breederName || "";
+      form.elements.breederSince.value = puppy.breederSince || "";
+      form.elements.badgeBanner.value = puppy.badgeBanner || "";
+      form.elements.badgeVideo.checked = !!puppy.badgeVideo;
+      form.elements.highlights.value = (puppy.highlights || []).join(", ");
+      form.elements.videoUrl.value = puppy.videoUrl || "";
+      formTitle.textContent = puppy.id ? "Edit puppy" : "Add a new puppy";
+      cancelEditBtn.hidden = !puppy.id;
+      imgPreview.innerHTML = puppy.image ? `<img src="${puppy.image}" alt="Preview">` : '';
+      vidPreview.innerHTML = puppy.videoUrl ? `<video src="${puppy.videoUrl}" controls></video>` : '';
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    uploadImage.addEventListener('change', async (e) => {
+      const fileList = e.target && e.target.files;
+      const file = fileList && fileList[0];
+      if (!file) return;
+      statusEl.textContent = 'Processing image...';
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        form.elements.image.value = dataUrl;
+        imgPreview.innerHTML = `<img src="${dataUrl}" alt="Preview">`;
+        statusEl.textContent = 'Image ready';
+      } catch (err) {
+        statusEl.textContent = 'Failed to process image';
+      }
+    });
+
+    uploadVideo.addEventListener('change', async (e) => {
+      const fileList = e.target && e.target.files;
+      const file = fileList && fileList[0];
+      if (!file) return;
+      statusEl.textContent = 'Processing video...';
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        form.elements.videoUrl.value = dataUrl;
+        vidPreview.innerHTML = `<video src="${dataUrl}" controls></video>`;
+        statusEl.textContent = 'Video ready';
+      } catch (err) {
+        statusEl.textContent = 'Failed to process video';
+      }
+    });
+
+    cancelEditBtn.addEventListener('click', () => {
+      form.reset();
+      populateForm({});
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Saving...';
+      const formData = new FormData(form);
+      const getVal = (field) => {
+        const val = formData.get(field);
+        return val ? String(val).trim() : '';
+      };
+      const payload = {
+        id: getVal('id') || undefined,
+        name: getVal('name'),
+        breed: getVal('breed'),
+        gender: formData.get('gender'),
+        ageWeeks: Number(formData.get('ageWeeks')),
+        price: Number(formData.get('price')) || undefined,
+        birthday: formData.get('birthday') || undefined,
+        momWeight: getVal('momWeight'),
+        dadWeight: getVal('dadWeight'),
+        color: getVal('color'),
+        variety: getVal('variety'),
+        registry: getVal('registry'),
+        image: getVal('image'),
+        gallery: toArray(formData.get('gallery')),
+        videoUrl: getVal('videoUrl'),
+        description: getVal('description'),
+        breederName: getVal('breederName'),
+        breederSince: getVal('breederSince'),
+        badgeBanner: getVal('badgeBanner'),
+        badgeVideo: formData.get('badgeVideo') === 'on',
+        highlights: toArray(formData.get('highlights'))
+      };
+
+      try {
+        const method = payload.id ? 'PUT' : 'POST';
+        const url = payload.id ? '/api/puppies/' + encodeURIComponent(payload.id) : '/api/puppies';
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const error = await res.json().catch(() => ({}));
+          throw new Error(error.error || 'Failed to save');
+        }
+        statusEl.textContent = payload.id ? 'Updated!' : 'Added!';
+        if (!payload.id) form.reset();
+        if (!payload.id) populateForm({});
+      } catch (err) {
+        statusEl.textContent = 'Error: ' + err.message;
+      }
+    });
+
+    async function loadForEdit(id) {
+      const res = await fetch('/api/puppies/' + encodeURIComponent(id));
+      if (!res.ok) return;
+      const puppy = await res.json();
+      populateForm(puppy);
+    }
+
+    populateForm({});
+    if (editId) loadForEdit(editId);
+  </script>
+</body>
+</html>

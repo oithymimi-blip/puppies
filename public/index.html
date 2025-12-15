@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PuppySpot | Available Puppies</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-strip" role="banner">
+    <div class="container">
+      Priority Puppy Delivery available for the Holidays
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#" class="logo" aria-label="PuppySpot home">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48" role="presentation" focusable="false">
+              <path d="M26.4 4.6C19.3.9 10.6 3.4 7 10.6c-2.2 4.4-2.2 9.9 2.7 16.5 4 5.3 13.4 12.8 20.3 19 2.8 2.5 7 2.5 9.8 0 6.9-6.2 16.3-13.8 20.3-19 4.9-6.6 4.9-12.1 2.7-16.5C59.2 3.4 50.5.9 43.4 4.6a12.1 12.1 0 0 0-5.7 7.5 12.1 12.1 0 0 0-11.3-7.5z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo-text">PuppySpot</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#" class="active">Available puppies</a>
+          <a href="#">Our promise</a>
+          <a href="#">About us</a>
+          <a href="#">How it works</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <form class="search-bar" role="search" aria-label="Search for breeds">
+          <label class="sr-only" for="search-input">Search for Breeds</label>
+          <input id="search-input" type="search" name="q" placeholder="Search for Breeds" />
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M8.5 2a6.5 6.5 0 0 1 5.182 10.34l4.489 4.489-1.414 1.414-4.489-4.489A6.5 6.5 0 1 1 8.5 2zm0 2A4.5 4.5 0 1 0 8.5 13 4.5 4.5 0 0 0 8.5 4z" fill="currentColor"/>
+            </svg>
+          </button>
+        </form>
+        <div class="header-buttons">
+          <a class="contact-link" href="tel:18663066064">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M17.707 13.293 14.5 10.086a1 1 0 0 0-1.414 0l-1.586 1.586a11.04 11.04 0 0 1-3.172-3.172l1.586-1.586a1 1 0 0 0 0-1.414L6.707 2.293a1 1 0 0 0-1.414 0L3.379 4.207c-.61.61-.828 1.5-.55 2.295a16.019 16.019 0 0 0 10.669 10.669c.796.278 1.685.06 2.295-.55l1.914-1.914a1 1 0 0 0 0-1.414z" fill="currentColor"/>
+            </svg>
+            <span>Call (866) 306-6064</span>
+          </a>
+          <a class="login-link" href="#">Log in</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container hero-content">
+        <div class="hero-left">
+          <div class="hero-kicker">Trusted breeders • Hand-delivered</div>
+          <h1>Available puppies</h1>
+          <p>Welcome to PuppySpot! Browse our adorable, ready-for-love puppies. We work with the country’s top breeders, offer gentle delivery, and stand behind a 10-year health commitment. Whenever you’re ready, a Puppy Concierge is too.</p>
+          <div class="hero-cta">
+            <button class="primary-btn">Talk to a concierge</button>
+            <button class="ghost-btn">View featured breeds</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-card-head">
+              <span class="dot online"></span>
+              <span>Concierge live</span>
+            </div>
+            <p class="hero-card-copy">Tell us your wish list and we’ll shortlist puppies for you.</p>
+            <div class="hero-avatar-row">
+              <span class="avatar">K</span>
+              <div>
+                <strong>Kaitlyn</strong>
+                <div class="muted">Response time: ~2 min</div>
+              </div>
+            </div>
+            <button class="secondary-btn">Start a chat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-content container">
+      <div class="content-header">
+        <button class="filters-toggle" type="button" aria-expanded="false">Filters</button>
+        <div class="sort-control" aria-label="Sort">
+          <span>Sort by</span>
+          <button type="button" class="sort-button">Featured</button>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <aside class="filters-panel" aria-label="Filters">
+          <div class="filter-card">
+            <div class="filter-header">
+              <span>Filters</span>
+              <button type="button" class="reset-button">Reset</button>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-title">Gender</div>
+              <label class="input-radio"><input type="radio" name="gender" checked> Male</label>
+              <label class="input-radio"><input type="radio" name="gender"> Female</label>
+              <label class="input-radio"><input type="radio" name="gender"> All</label>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-title">Breed</div>
+              <label class="sr-only" for="breed-search">Search for Breeds</label>
+              <div class="input-icon">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path d="M8.5 2a6.5 6.5 0 0 1 5.182 10.34l4.489 4.489-1.414 1.414-4.489-4.489A6.5 6.5 0 1 1 8.5 2zm0 2A4.5 4.5 0 1 0 8.5 13 4.5 4.5 0 0 0 8.5 4z" fill="currentColor"/>
+                </svg>
+                <input id="breed-search" type="search" placeholder="Search for Breeds" />
+              </div>
+              <div class="breed-list">
+                <label class="input-checkbox"><input type="checkbox" checked> All breeds</label>
+                <label class="input-checkbox"><input type="checkbox"> French Bulldog</label>
+                <label class="input-checkbox"><input type="checkbox"> Labrador Retriever</label>
+                <label class="input-checkbox"><input type="checkbox"> Golden Retriever</label>
+                <label class="input-checkbox"><input type="checkbox"> German Shepherd Dog</label>
+                <label class="input-checkbox"><input type="checkbox"> Poodle</label>
+                <label class="input-checkbox"><input type="checkbox"> Dachshund</label>
+                <label class="input-checkbox"><input type="checkbox"> Beagle</label>
+                <label class="input-checkbox"><input type="checkbox"> Rottweiler</label>
+                <label class="input-checkbox"><input type="checkbox"> Bulldog</label>
+                <label class="input-checkbox"><input type="checkbox"> German Shorthaired Pointer</label>
+              </div>
+            </div>
+
+            <div class="filter-group collapsible" data-collapsible>
+              <button type="button" class="collapsible-header" aria-expanded="false">
+                <span>Characteristics</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div class="collapsible-content">
+                <div class="pill-row">
+                  <button type="button" class="pill">Family friendly</button>
+                  <button type="button" class="pill">Hypoallergenic</button>
+                  <button type="button" class="pill">Apartment</button>
+                  <button type="button" class="pill">Playful</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-group collapsible" data-collapsible>
+              <button type="button" class="collapsible-header" aria-expanded="false">
+                <span>Age</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div class="collapsible-content">
+                <div class="range-row">
+                  <span>6 weeks</span>
+                  <div class="range-bar"><span style="width: 60%;"></span></div>
+                  <span>2 years</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-group collapsible" data-collapsible>
+              <button type="button" class="collapsible-header" aria-expanded="false">
+                <span>Color</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div class="collapsible-content">
+                <div class="color-swatches">
+                  <span class="swatch" style="background:#f7e0c1;" aria-label="Cream"></span>
+                  <span class="swatch" style="background:#d98c5f;" aria-label="Brown"></span>
+                  <span class="swatch" style="background:#111;" aria-label="Black"></span>
+                  <span class="swatch" style="background:#f5f5f5;border:1px solid #dcdcdc;" aria-label="White"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-group collapsible" data-collapsible>
+              <button type="button" class="collapsible-header" aria-expanded="false">
+                <span>Ready To Travel</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div class="collapsible-content">
+                <label class="input-checkbox"><input type="checkbox"> Ready now</label>
+                <label class="input-checkbox"><input type="checkbox"> Within 2 weeks</label>
+                <label class="input-checkbox"><input type="checkbox"> Within a month</label>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="catalog">
+          <div id="cards-grid" class="cards-grid" aria-live="polite">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-pill">No puppies found</div>
+            <p>Try adjusting filters or check back soon—new litters arrive daily.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const filtersToggle = document.querySelector('.filters-toggle');
+    const filtersPanel = document.querySelector('.filters-panel');
+    const collapsibles = document.querySelectorAll('[data-collapsible]');
+    const cardsGrid = document.getElementById('cards-grid');
+    const emptyState = document.getElementById('empty-state');
+
+    if (filtersToggle && filtersPanel) {
+      filtersToggle.addEventListener('click', () => {
+        const isOpen = filtersPanel.classList.toggle('open');
+        filtersToggle.setAttribute('aria-expanded', String(!!isOpen));
+      });
+    }
+
+    collapsibles.forEach(section => {
+      const header = section.querySelector('.collapsible-header');
+      const content = section.querySelector('.collapsible-content');
+      if (header) {
+        header.addEventListener('click', () => {
+          const expanded = header.getAttribute('aria-expanded') === 'true';
+          header.setAttribute('aria-expanded', String(!expanded));
+          section.classList.toggle('collapsed', expanded);
+          if (content) content.style.maxHeight = expanded ? '0px' : content.scrollHeight + 'px';
+        });
+        section.classList.add('collapsed');
+        if (content) content.style.maxHeight = '0px';
+        header.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function renderPuppyCard(puppy) {
+      const card = document.createElement('a');
+      card.className = 'puppy-card';
+      card.href = `/puppy.html?id=${encodeURIComponent(puppy.id)}`;
+      const { name, breed, ageWeeks, image, badgeVideo, badgeBanner } = puppy;
+      card.innerHTML = `
+        <div class="card-media">
+          <img src="${image}" alt="${name} the ${breed} puppy">
+          ${badgeVideo ? '<span class="badge badge-video">Video</span>' : ''}
+          ${badgeBanner ? `<span class="badge badge-banner">${badgeBanner}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>${name}</h3>
+            <p>${breed}</p>
+            <p class="muted">${ageWeeks} weeks</p>
+          </div>
+          <span class="favorite" aria-hidden="true">♡</span>
+        </div>
+      `;
+      return card;
+    }
+
+    async function loadPuppies() {
+      try {
+        const res = await fetch('/api/puppies');
+        if (!res.ok) throw new Error('Failed to fetch puppies');
+        const puppies = await res.json();
+        cardsGrid.innerHTML = '';
+        if (!puppies.length) {
+          emptyState.hidden = false;
+          return;
+        }
+        emptyState.hidden = true;
+        puppies.forEach(p => cardsGrid.appendChild(renderPuppyCard(p)));
+      } catch (err) {
+        cardsGrid.innerHTML = '<div class="error-msg">Could not load puppies. Please refresh.</div>';
+        console.error(err);
+      }
+    }
+
+    loadPuppies();
+  </script>
+</body>
+</html>
